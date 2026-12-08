@@ -3,11 +3,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { X, Palette, Phone, ArrowRight } from "lucide-react";
 import { SectionHead } from "./index";
-import { canonicalLink } from "@/lib/seo";
 
 export const Route = createFileRoute("/careers")({
   head: () => ({
-    links: [canonicalLink("/careers")],
     meta: [
       { title: "Careers — Dealatecorp Innovations Pvt Ltd" },
       { name: "description", content: "Join Dealatecorp Innovations. Apply for our Graphic Designer and Female Telecaller openings." },
@@ -97,28 +95,38 @@ function CareersPage() {
   );
 }
 
-const HR_EMAIL = "dealatecorphr@gmail.com";
-
 function ApplyModal({ open, position, onClose }: { open: boolean; position: string; onClose: () => void }) {
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
-    const emailBody = [
-      `New Job Application`,
-      `Position: ${position}`,
-      `Name: ${fd.get("name")}`,
-      `Email: ${fd.get("email")}`,
-      `Phone: ${fd.get("phone")}`,
-      `Qualification: ${fd.get("qualification")}`,
-      `Experience: ${fd.get("experience")}`,
-      `Message: ${fd.get("message") || "-"}`,
-      `Resume link: ${fd.get("resumeLink") || "Not provided"}`,
-    ];
-    const subject = `Job Application - ${position}`;
-    const body = emailBody.join("\n");
-    const url = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(HR_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    window.open(url, "_blank", "noopener,noreferrer");
-    onClose();
+    setSubmitting(true);
+    setError("");
+    try {
+      const response = await fetch("/api/career-application", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          position,
+          name: fd.get("name"),
+          email: fd.get("email"),
+          phone: fd.get("phone"),
+          qualification: fd.get("qualification"),
+          experience: fd.get("experience"),
+          message: fd.get("message"),
+          resumeLink: fd.get("resumeLink"),
+        }),
+      });
+      if (!response.ok) throw new Error("We couldn't send your application. Please try again shortly.");
+      onClose();
+      window.alert("Your application has been sent. Thank you!");
+    } catch (submitError) {
+      setError(submitError instanceof Error ? submitError.message : "Could not send your application.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -128,7 +136,7 @@ function ApplyModal({ open, position, onClose }: { open: boolean; position: stri
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur"
+          className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-black/60 p-4 backdrop-blur-sm"
           onClick={onClose}
         >
           <motion.div
@@ -137,7 +145,7 @@ function ApplyModal({ open, position, onClose }: { open: boolean; position: stri
             exit={{ opacity: 0, y: 20, scale: 0.96 }}
             transition={{ type: "spring", stiffness: 260, damping: 26 }}
             onClick={(e) => e.stopPropagation()}
-            className="glass relative w-full max-w-lg rounded-3xl p-6 shadow-soft md:p-8"
+            className="glass relative my-auto max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-3xl p-6 shadow-soft md:p-8"
           >
             <button onClick={onClose} className="absolute right-4 top-4 rounded-full p-2 text-muted-foreground hover:bg-foreground/5" aria-label="Close">
               <X size={16} />
@@ -159,14 +167,16 @@ function ApplyModal({ open, position, onClose }: { open: boolean; position: stri
               <Input name="resumeLink" type="url" placeholder="Resume Link" required />
               <button
                 type="submit"
+                disabled={submitting}
                 className="mt-2 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-white shadow-glow"
                 style={{ background: "var(--gradient-brand)" }}
               >
-                Submit Application
+                {submitting ? "Submitting…" : "Submit Application"}
               </button>
               <p className="text-center text-xs text-muted-foreground">
-                Submitting will open Gmail with your application details prefilled.
+                Your application will be sent directly to our HR team.
               </p>
+              {error && <p role="alert" className="text-center text-sm text-red-700">{error}</p>}
             </form>
           </motion.div>
         </motion.div>

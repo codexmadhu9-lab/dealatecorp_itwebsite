@@ -29,17 +29,15 @@ import {
 import { Counter } from "@/components/ui/Counter";
 import { QuoteModal } from "@/components/layout/QuoteModal";
 import { useState } from "react";
-import { canonicalLink } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    links: [canonicalLink("/")],
     meta: [
       { title: "Dealatecorp Innovations Pvt Ltd — Enterprise Software, AI & Cloud" },
       {
         name: "description",
         content:
-          "Transforming businesses through innovative technology. Enterprise software, Salesforce, Java, AI, Cloud and digital transformation from Dealatecorp.",
+          "Dealatecorp is a digital marketing agency in Visakhapatnam offering SEO, Google Ads, PPC and social media marketing for result-driven online growth.",
       },
       {
         name: "google-site-verification",

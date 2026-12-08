@@ -1,23 +1,29 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-const RECIPIENT = "dealatecorphr@gmail.com";
+const RECIPIENT = "hr@dealatecorp.in";
 
 type Application = {
-  position: string;
+  applicationType?: "career" | "internship";
+  position?: string;
+  course?: string;
   name: string;
   email: string;
   phone: string;
-  qualification: string;
-  experience: string;
+  qualification?: string;
+  college?: string;
+  experience?: string;
+  year?: string;
   message?: string;
-  resumeLink: string;
+  resumeLink?: string;
 };
 
 function isApplication(value: unknown): value is Application {
   if (!value || typeof value !== "object") return false;
   const data = value as Record<string, unknown>;
-  return ["position", "name", "email", "phone", "qualification", "experience", "resumeLink"]
-    .every((key) => typeof data[key] === "string" && data[key].trim().length > 0);
+  const required = data.applicationType === "internship"
+    ? ["course", "name", "email", "phone", "college", "year"]
+    : ["position", "name", "email", "phone", "qualification", "experience", "resumeLink"];
+  return required.every((key) => typeof data[key] === "string" && (data[key] as string).trim().length > 0);
 }
 
 export const Route = createFileRoute("/api/career-application")({
@@ -42,16 +48,17 @@ export const Route = createFileRoute("/api/career-application")({
           return Response.json({ error: "Email service is not configured" }, { status: 503 });
         }
 
+        const isInternship = data.applicationType === "internship";
         const emailBody = [
-          "New Job Application",
-          `Position: ${data.position}`,
+          isInternship ? "New Internship Application" : "New Job Application",
+          `${isInternship ? "Course" : "Position"}: ${isInternship ? data.course : data.position}`,
           `Name: ${data.name}`,
           `Email: ${data.email}`,
           `Phone: ${data.phone}`,
-          `Qualification: ${data.qualification}`,
-          `Experience: ${data.experience}`,
+          `${isInternship ? "College or university" : "Qualification"}: ${isInternship ? data.college : data.qualification}`,
+          `${isInternship ? "Year" : "Experience"}: ${isInternship ? data.year : data.experience}`,
           `Message: ${data.message?.trim() || "-"}`,
-          `Resume link: ${data.resumeLink}`,
+          ...(data.resumeLink ? [`Resume link: ${data.resumeLink}`] : []),
         ].join("\n");
 
         try {
@@ -65,7 +72,7 @@ export const Route = createFileRoute("/api/career-application")({
               from,
               to: [RECIPIENT],
               reply_to: data.email,
-              subject: `Job application: ${data.position} — ${data.name}`,
+              subject: `${isInternship ? "Internship application" : "Job application"}: ${isInternship ? data.course : data.position} — ${data.name}`,
               text: emailBody,
             }),
           });

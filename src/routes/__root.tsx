@@ -14,6 +14,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { canonicalLink } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -74,7 +75,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
+  head: ({ matches }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -82,7 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Dealatecorp Innovations Pvt Ltd is an IT and consulting company delivering enterprise software, Salesforce, Java, AI, Cloud and digital transformation for global clients.",
+          "Dealatecorp is a digital marketing agency in Visakhapatnam offering SEO, Google Ads, PPC and social media marketing for result-driven online growth.",
       },
       { name: "author", content: "Dealatecorp Innovations Pvt Ltd" },
       { property: "og:title", content: "Dealatecorp Innovations Pvt Ltd" },
@@ -95,6 +96,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      canonicalLink(matches.at(-1)?.pathname ?? "/"),
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

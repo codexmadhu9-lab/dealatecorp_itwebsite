@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as InternshipRouteImport } from './routes/internship'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as ApiCareerApplicationRouteImport } from './routes/api.career-application'
 import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
@@ -37,6 +38,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InternshipRoute = InternshipRouteImport.update({
+  id: '/internship',
+  path: '/internship',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsRoute = ProductsRouteImport.update({
   id: '/products',
   path: '/products',
@@ -58,6 +64,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
+  '/internship': typeof InternshipRoute
   '/products': typeof ProductsRouteWithChildren
   '/api/career-application': typeof ApiCareerApplicationRoute
   '/products/$slug': typeof ProductsSlugRoute
@@ -67,6 +74,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
+  '/internship': typeof InternshipRoute
   '/products': typeof ProductsRouteWithChildren
   '/api/career-application': typeof ApiCareerApplicationRoute
   '/products/$slug': typeof ProductsSlugRoute
@@ -77,6 +85,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
+  '/internship': typeof InternshipRoute
   '/products': typeof ProductsRouteWithChildren
   '/api/career-application': typeof ApiCareerApplicationRoute
   '/products/$slug': typeof ProductsSlugRoute
@@ -88,6 +97,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/careers'
     | '/contact'
+    | '/internship'
     | '/products'
     | '/api/career-application'
     | '/products/$slug'
@@ -97,6 +107,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/careers'
     | '/contact'
+    | '/internship'
     | '/products'
     | '/api/career-application'
     | '/products/$slug'
@@ -106,6 +117,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/careers'
     | '/contact'
+    | '/internship'
     | '/products'
     | '/api/career-application'
     | '/products/$slug'
@@ -116,6 +128,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   CareersRoute: typeof CareersRoute
   ContactRoute: typeof ContactRoute
+  InternshipRoute: typeof InternshipRoute
   ProductsRoute: typeof ProductsRouteWithChildren
   ApiCareerApplicationRoute: typeof ApiCareerApplicationRoute
 }
@@ -148,6 +161,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/internship': {
+      id: '/internship'
+      path: '/internship'
+      fullPath: '/internship'
+      preLoaderRoute: typeof InternshipRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/products': {
@@ -191,6 +211,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   CareersRoute: CareersRoute,
   ContactRoute: ContactRoute,
+  InternshipRoute: InternshipRoute,
   ProductsRoute: ProductsRouteWithChildren,
   ApiCareerApplicationRoute: ApiCareerApplicationRoute,
 }
