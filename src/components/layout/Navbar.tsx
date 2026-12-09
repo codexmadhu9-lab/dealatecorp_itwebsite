@@ -9,6 +9,7 @@ const nav = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/products", label: "Products" },
+  { to: "/blog", label: "Blog" },
   { to: "/careers", label: "Careers" },
   { to: "/internship", label: "Internship" },
   { to: "/contact", label: "Contact" },

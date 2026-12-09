@@ -40,6 +40,7 @@ export function Footer() {
                 ["Home", "/"],
                 ["About", "/about"],
                 ["Products", "/products"],
+                ["Blog", "/blog"],
                 ["Careers", "/careers"],
                 ["Internship", "/internship"],
                 ["Contact", "/contact"],
