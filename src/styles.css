@@ -177,6 +177,41 @@
   max-width: 1240px;
 }
 
+.blog-page {
+  background: #fbf7ef;
+}
+
+.blog-card {
+  border: 1px solid #eadfce;
+  background: #fffefa;
+  box-shadow: 0 22px 70px -42px rgb(100 62 25 / 28%);
+}
+
+.blog-cover {
+  height: clamp(270px, 48vw, 430px);
+}
+
+.blog-title {
+  color: #c9251d;
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -0.025em;
+}
+
+.blog-lede,
+.blog-body {
+  color: #716055;
+}
+
+.blog-body h2 {
+  padding-top: 0.65rem;
+  color: #593f30;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+}
+
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
