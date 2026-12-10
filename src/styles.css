@@ -177,38 +177,125 @@
   max-width: 1240px;
 }
 
-.blog-page {
-  background: #fbf7ef;
+.blog-poster {
+  position: relative;
+  display: flex;
+  min-height: 230px;
+  aspect-ratio: 2.05 / 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  color: white;
+  isolation: isolate;
 }
 
-.blog-card {
-  border: 1px solid #eadfce;
-  background: #fffefa;
-  box-shadow: 0 22px 70px -42px rgb(100 62 25 / 28%);
+.blog-poster-blue {
+  background:
+    radial-gradient(ellipse at 78% 30%, color-mix(in oklab, var(--accent) 68%, transparent), transparent 38%),
+    linear-gradient(125deg, color-mix(in oklab, var(--primary) 88%, var(--ink)), color-mix(in oklab, var(--indigo) 84%, var(--ink)) 58%, var(--ink));
 }
 
-.blog-cover {
-  height: clamp(270px, 48vw, 430px);
+.blog-poster-mint {
+  background:
+    radial-gradient(ellipse at 77% 24%, color-mix(in oklab, var(--emerald) 70%, transparent), transparent 38%),
+    linear-gradient(125deg, color-mix(in oklab, var(--charcoal) 80%, var(--primary)), color-mix(in oklab, var(--primary) 75%, var(--emerald)) 64%, var(--charcoal));
 }
 
-.blog-title {
-  color: #c9251d;
-  font-family: Georgia, "Times New Roman", serif;
-  letter-spacing: -0.025em;
+.blog-poster-grid {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: linear-gradient(to right, color-mix(in oklab, white 9%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklab, white 9%, transparent) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(110deg, black 0%, transparent 78%);
 }
 
-.blog-lede,
+.blog-poster-kicker {
+  font-size: 0.67rem;
+  font-weight: 650;
+  letter-spacing: 0.18em;
+  opacity: 0.8;
+}
+
+.blog-poster-heading {
+  max-width: 76%;
+  white-space: pre-line;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+
+.blog-poster-mark {
+  position: absolute;
+  right: 12%;
+  top: 24%;
+  display: grid;
+  width: clamp(3.5rem, 8vw, 6.25rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid color-mix(in oklab, white 38%, transparent);
+  border-radius: 1.4rem;
+  background: color-mix(in oklab, white 12%, transparent);
+  box-shadow: 0 20px 55px color-mix(in oklab, var(--ink) 28%, transparent);
+  backdrop-filter: blur(12px);
+  transform: rotate(8deg);
+}
+
+.blog-poster-index {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.25rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  opacity: 0.65;
+}
+
+.blog-detail-poster {
+  min-height: 300px;
+  aspect-ratio: 2.4 / 1;
+  border-radius: 1rem;
+}
+
+.blog-card-image {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms ease;
+}
+
+.group:hover .blog-card-image {
+  transform: scale(1.025);
+}
+
+.blog-detail-image {
+  display: block;
+  width: 100%;
+  max-height: 540px;
+  aspect-ratio: 16 / 9;
+  border-radius: 1rem;
+  object-fit: cover;
+}
+
 .blog-body {
-  color: #716055;
+  color: var(--color-muted-foreground);
+  font-size: 1.05rem;
+  line-height: 1.85;
 }
 
 .blog-body h2 {
-  padding-top: 0.65rem;
-  color: #593f30;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.35rem;
+  margin-bottom: 0.65rem;
+  color: var(--color-foreground);
+  font-family: var(--font-display);
+  font-size: 1.45rem;
   font-weight: 600;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.025em;
   line-height: 1.4;
 }
 
