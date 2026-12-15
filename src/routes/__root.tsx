@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -139,15 +140,21 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const isInternshipPage = useRouterState({
+    select: (state) => state.location.pathname.replace(/\/+$/, "").endsWith("/internship"),
+  });
 
   return (
     <QueryClientProvider client={queryClient}>
       <SmoothScroll />
       <Navbar />
-      <main className="min-h-screen pt-24">
+      <main
+        className="pt-24"
+        style={{ minHeight: isInternshipPage ? 0 : "100vh" }}
+      >
         <Outlet />
       </main>
-      <Footer />
+      <Footer flushTop={isInternshipPage} />
       <BackToTop />
     </QueryClientProvider>
   );

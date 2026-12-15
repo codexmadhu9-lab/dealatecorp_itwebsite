@@ -3,9 +3,12 @@ import { FaLinkedinIn, FaFacebookF, FaInstagram, FaYoutube } from "react-icons/f
 import { ArrowUp } from "lucide-react";
 import logo from "@/assets/logo.png";
 
-export function Footer() {
+export function Footer({ flushTop = false }: { flushTop?: boolean }) {
   return (
-    <footer className="relative mt-20 overflow-hidden bg-[#071827] text-white">
+    <footer
+      className={`relative ${flushTop ? "mt-0" : "mt-20"} overflow-hidden bg-[#071827] text-white`}
+      style={flushTop ? { marginTop: 0 } : undefined}
+    >
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_10%_0%,rgba(14,116,144,.45),transparent_38%),radial-gradient(circle_at_100%_100%,rgba(13,148,136,.28),transparent_42%)]" />
       <div className="container-x py-8">
         <div className="grid items-center gap-7 md:grid-cols-[1.4fr_1fr_auto]">

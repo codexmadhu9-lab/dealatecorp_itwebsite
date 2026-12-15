@@ -28,20 +28,23 @@ function InternshipPage() {
 
     const updateViewport = () => {
       const doc = frame.contentDocument;
-      if (!doc) return;
+      if (!doc?.documentElement) return;
       const rect = frame.getBoundingClientRect();
       const top = rect.top;
       const visibleBottom = Math.min(rect.height, Math.max(0, window.innerHeight - top));
       const visibleTop = Math.min(visibleBottom, Math.max(0, 96 - top));
+      const visibleHeight = Math.max(0, visibleBottom - visibleTop);
       doc.documentElement.style.setProperty(
         "--page-viewport-height",
         `${window.innerHeight - 96}px`,
       );
       doc.documentElement.style.setProperty("--page-visible-top", `${visibleTop}px`);
       doc.documentElement.style.setProperty("--page-visible-bottom", `${visibleBottom}px`);
+      doc.documentElement.style.setProperty("--page-visible-height", `${visibleHeight}px`);
+      doc.documentElement.dataset.compactForm = String(visibleHeight <= 700);
       doc.documentElement.style.setProperty(
-        "--page-visible-height",
-        `${Math.max(0, visibleBottom - visibleTop)}px`,
+        "--page-dialog-center",
+        `${(visibleTop + visibleBottom) / 2}px`,
       );
     };
 

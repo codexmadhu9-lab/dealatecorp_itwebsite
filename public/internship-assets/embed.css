@@ -6,14 +6,36 @@ html, body { overflow-y: hidden; }
 }
 .application-dialog, .preview {
   position: fixed;
-  inset-block-start: calc(var(--page-visible-top) + 16px);
+  inset-block-start: var(--page-dialog-center);
   inset-block-end: auto;
   margin-block: 0;
-  transform: none;
+  transform: translateY(-50%);
   max-height: calc(var(--page-visible-height) - 32px);
   overflow-y: auto;
 }
 .preview img { max-height: calc(var(--page-viewport-height) * .69); }
+html[data-compact-form="true"] .application-dialog { max-height: calc(var(--page-visible-height) - 16px); }
+html[data-compact-form="true"] .application-dialog__header { padding: 8px 12px; }
+html[data-compact-form="true"] .application-dialog__header h2 { font-size: 1.35rem; }
+html[data-compact-form="true"] .application-dialog__header p { margin-top: 2px; font-size: .8rem; }
+html[data-compact-form="true"] .application-form { padding: 8px 12px; }
+html[data-compact-form="true"] .application-form .form-grid { gap: 6px 10px; }
+html[data-compact-form="true"] .application-form label { gap: 2px; font-size: .8rem; }
+html[data-compact-form="true"] .application-form input:not([type="checkbox"]),
+html[data-compact-form="true"] .application-form select { min-height: 34px; padding-block: 2px; }
+html[data-compact-form="true"] .application-form .application-form__footer {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 1;
+  gap: 8px;
+  padding-top: 6px;
+  background: var(--color-paper);
+}
+html[data-compact-form="true"] .application-form__footer .field-note { display: none; }
+html[data-compact-form="true"] .application-form__footer .btn { min-height: 34px; }
+@media (min-width: 720px) {
+  html[data-compact-form="true"] .application-form .form-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .internship-chat {
   inset-block-end: calc(100% - var(--page-visible-bottom) + max(var(--chat-edge), env(safe-area-inset-bottom)));
 }
