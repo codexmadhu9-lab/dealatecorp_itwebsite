@@ -29,9 +29,10 @@ function InternshipPage() {
     const updateViewport = () => {
       const doc = frame.contentDocument;
       if (!doc) return;
-      const top = frame.getBoundingClientRect().top;
-      const visibleTop = Math.max(0, 96 - top);
-      const visibleBottom = Math.max(visibleTop, window.innerHeight - top);
+      const rect = frame.getBoundingClientRect();
+      const top = rect.top;
+      const visibleBottom = Math.min(rect.height, Math.max(0, window.innerHeight - top));
+      const visibleTop = Math.min(visibleBottom, Math.max(0, 96 - top));
       doc.documentElement.style.setProperty(
         "--page-viewport-height",
         `${window.innerHeight - 96}px`,
@@ -39,8 +40,8 @@ function InternshipPage() {
       doc.documentElement.style.setProperty("--page-visible-top", `${visibleTop}px`);
       doc.documentElement.style.setProperty("--page-visible-bottom", `${visibleBottom}px`);
       doc.documentElement.style.setProperty(
-        "--page-dialog-center",
-        `${(visibleTop + visibleBottom) / 2}px`,
+        "--page-visible-height",
+        `${Math.max(0, visibleBottom - visibleTop)}px`,
       );
     };
 
@@ -49,7 +50,10 @@ function InternshipPage() {
       animationFrame = requestAnimationFrame(() => {
         updateViewport();
         const body = frame.contentDocument?.body;
-        if (body) frame.style.height = `${Math.ceil(body.getBoundingClientRect().height)}px`;
+        if (body) {
+          const contentHeight = Math.ceil(body.getBoundingClientRect().height);
+          frame.style.height = `${Math.max(contentHeight, window.innerHeight - 96)}px`;
+        }
       });
     };
 

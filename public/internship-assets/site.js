@@ -220,7 +220,7 @@ const dialog = document.querySelector('#application-dialog');
 const application = dialog?.querySelector('.application-form');
 if (dialog && typeof dialog.showModal === 'function') {
   const error = dialog.querySelector('[data-apply-error]');
-  const success = dialog.querySelector('[data-apply-success]');
+  const status = dialog.querySelector('[data-apply-status]');
   const submit = application.querySelector('[type=submit]');
   const closeButton = dialog.querySelector('.application-dialog__header button');
   let opener;
@@ -237,7 +237,7 @@ if (dialog && typeof dialog.showModal === 'function') {
       if (params.has(key)) application.elements.namedItem(key).value = params.get(key);
     }
     error.hidden = true;
-    success.hidden = true;
+    status.hidden = true;
     application.hidden = false;
     dialog.showModal();
     application.elements.namedItem('name').focus();
@@ -254,34 +254,22 @@ if (dialog && typeof dialog.showModal === 'function') {
     (menu ? menu.querySelector('summary') : opener)?.focus();
   });
   application.addEventListener('input', () => { error.hidden = true; });
-  application.addEventListener('submit', async event => {
+  application.addEventListener('submit', event => {
     event.preventDefault();
-    if (submit.disabled) return;
-    const data = new URLSearchParams(new FormData(application));
-    closeButton.disabled = submit.disabled = true;
-    submit.setAttribute('aria-busy', 'true');
-    error.hidden = true;
-    try {
-      const response = await fetch(application.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
-      const result = await response.json();
-      if (!response.ok) {
-        error.textContent = result.message;
-        error.hidden = false;
-        return;
-      }
-      application.reset();
-      application.elements.requestId.value = result.requestId;
-      application.hidden = true;
-      dialog.querySelector('[data-apply-reference]').textContent = result.reference;
-      success.hidden = false;
-      success.querySelector('h3').focus();
-    } catch {
-      error.textContent = 'The application could not be confirmed. Please try again.';
-      error.hidden = false;
-    } finally {
-      closeButton.disabled = submit.disabled = false;
-      submit.removeAttribute('aria-busy');
-    }
+    const fields = new FormData(application);
+    const value = name => String(fields.get(name) || '').trim();
+    const subject = `Internship application: ${application.elements.course.selectedOptions[0].text} — ${application.elements.track.selectedOptions[0].text}`;
+    const body = [
+      `Full name: ${value('name')}`,
+      `Email address: ${value('email')}`,
+      `College or university: ${value('college')}`,
+      `Phone number: ${value('phone')}`,
+      `Course: ${application.elements.course.selectedOptions[0].text}`,
+      `Duration: ${application.elements.track.selectedOptions[0].text}`,
+    ].join('\n');
+    status.hidden = false;
+    status.textContent = 'Your email app should open with the application details. Review them and click Send.';
+    window.location.href = `mailto:hr@dealatecorp.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 }
 

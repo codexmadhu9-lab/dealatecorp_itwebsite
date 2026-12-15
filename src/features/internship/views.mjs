@@ -64,14 +64,14 @@ function hero(photo) {
   </section>`;
 }
 
-export function home(data, selectedId, origin, requestId) {
+export function home(data, selectedId, origin) {
   return layout({
     title: 'Tech internships for students | Dealatecorp',
     description: 'Compare 45-day and 3-month Dealatecorp technology courses in programming, full stack development, AI, cloud computing and Salesforce. Apply online.',
     canonical: origin ? `${origin}/` : '',
     motion: true,
     header: publicHeader,
-    body: `<main id="main">${hero(data.hero[0])}${about()}${catalogue(data.courses, selectedId)}${collegesSection(data.colleges)}${testimonialsSection(data.testimonials)}${certificatesSection(data.certificates)}</main>${footer(data.courses.length)}${internshipChat(data.courses)}${contactDialog()}${data.courses.length ? applicationDialog(data.courses, requestId) : ''}`,
+    body: `<main id="main">${hero(data.hero[0])}${about()}${catalogue(data.courses, selectedId)}${collegesSection(data.colleges)}${testimonialsSection(data.testimonials)}${certificatesSection(data.certificates)}</main>${footer(data.courses.length)}${internshipChat(data.courses)}${contactDialog()}${data.courses.length ? applicationDialog(data.courses) : ''}`,
   });
 }
 
@@ -261,9 +261,9 @@ function contactDialog() {
 
 function applicationForm(courses, values, message = '') {
   if (!courses.length) return '<p>Course applications are currently closed.</p>';
-  return `<form class="form application-form" action="/apply" method="post">
+  return `<form class="form application-form" action="mailto:${hrEmail}" method="post" enctype="text/plain">
     <p class="notice notice--error" role="alert" data-apply-error${message ? '' : ' hidden'}>${esc(message)}</p>
-    <input type="hidden" name="requestId" value="${esc(values.requestId)}">
+    <p class="notice" role="status" data-apply-status hidden></p>
     <div class="form-grid">
       ${input('name', 'Full name', values, 'required maxlength="120" autocomplete="name"')}
       ${input('email', 'Email address', values, 'type="email" required maxlength="254" autocomplete="email"')}
@@ -279,18 +279,13 @@ function applicationForm(courses, values, message = '') {
   </form>`;
 }
 
-function applicationDialog(courses, requestId) {
+function applicationDialog(courses) {
   return `<dialog class="application-dialog" id="application-dialog" aria-labelledby="application-title">
     <div class="application-dialog__header">
       <div><h2 id="application-title">Course application</h2><p>All six fields are required.</p></div>
       <button class="icon-btn" type="button" data-apply-close aria-label="Close application">${close}</button>
     </div>
-    ${applicationForm(courses, { requestId })}
-    <div class="application-success" data-apply-success hidden>
-      <h3 tabindex="-1">Application received</h3>
-      <p>Keep this reference for your records.</p><p class="reference" data-apply-reference></p>
-      <button type="button" class="btn btn--primary" data-apply-close>Done</button>
-    </div>
+    ${applicationForm(courses, {})}
   </dialog>`;
 }
 

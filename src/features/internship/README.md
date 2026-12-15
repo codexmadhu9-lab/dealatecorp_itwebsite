@@ -6,6 +6,6 @@ The frame grows with its content using a ResizeObserver, so only the host page s
 
 The public templates and course data were copied from `dealatecorp-internship-portfolio`. Assets, including GSAP, fonts, portraits, logos and certificates, live in `public/internship-assets`. The original repository is not needed to build or deploy this site.
 
-`handler.mjs` renders the imported public pages and handles `/internship/apply` and `/internship/privacy`. Applications use the original site's production behavior: delivery through the existing EmailJS service/template without database storage. The source site's separate SQLite admin dashboard is not mounted in this website. Configure the EmailJS template's recipient as `hr@dealatecorp.in`, Reply-To as `{{email}}`, and allow the deployed domain if an origin allowlist is enabled. Rate limits are per running server instance.
+`handler.mjs` renders the imported public pages and handles `/internship/apply` and `/internship/privacy`. Submitting the internship form opens the visitor's email app with `hr@dealatecorp.in` and all six application details filled in. The visitor reviews the draft and sends it from their email app; the website does not claim delivery or store the application in a database. The source site's separate SQLite admin dashboard is not mounted in this website.
 
 Run `node --test tests/internship.test.mjs` for integration checks. Delivery is mocked in tests; no real emails are sent.
